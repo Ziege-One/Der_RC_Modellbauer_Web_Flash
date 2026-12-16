@@ -1,0 +1,41 @@
+name: Firmware aus Releases aktualisieren
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # jede Stunde
+  workflow_dispatch:           # Knopf "Run workflow" unter Actions
+  repository_dispatch:         # Anstoss direkt aus einem Projekt-Repo (optional)
+    types: [firmware-release]
+  push:
+    paths:
+      - firmware-config.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-firmware
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Releases holen und firmware.json bauen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/update_firmware.py
+
+      - name: Aenderungen hochladen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898769+github-actions[bot]@users.noreply.github.com"
+          git add -A webflash firmware.json
+          if git diff --cached --quiet; then
+            echo "Keine neuen Versionen."
+            exit 0
+          fi
+          git commit -m "Firmware aus Releases aktualisiert"
+          git push
