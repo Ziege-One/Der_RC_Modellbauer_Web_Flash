@@ -29,6 +29,37 @@
           "manifest": "webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_40/manifest.json"
         }
       ]
+    },
+    {
+      "name": "ESP32c3-RC-Sound",
+      "items": [
+        {
+          "label": "ESP32c3-RC-Sound V0.21",
+          "manifest": "webflash/ESP32c3-RC-Sound/ESP32c3-RC-Sound_V0_21/manifest.json"
+        }
+      ]
+    },
+    {
+      "name": "CRSF Multiswitch PWM",
+      "items": [
+        {
+          "label": "CRSF Multiswitch PWM V0.03",
+          "manifest": "webflash/CRSF_Multiswitch_PWM/CRSF_Multiswitch_PWM_V0_03/manifest.json"
+        },
+        {
+          "label": "CRSF Multiswitch PWM V0.02",
+          "manifest": "webflash/CRSF_Multiswitch_PWM/CRSF_Multiswitch_PWM_V0_02/manifest.json"
+        }
+      ]
+    },
+    {
+      "name": "Servotester Deluxe",
+      "items": [
+        {
+          "label": "Servotester Deluxe V0.72",
+          "manifest": "webflash/Servotester_Deluxe/Servotester_Deluxe_V0_72/manifest.json"
+        }
+      ]
     }
   ]
 }
