@@ -1,3 +1,34 @@
 {
-  "groups": []
+  "groups": [
+    {
+      "name": "ESP32-SBus-Switch",
+      "items": [
+        {
+          "label": "ESP32-SBus-Switch V0.81",
+          "manifest": "webflash/ESP32-SBus-Switch/ESP32-SBus-Switch_V0_81/manifest.json"
+        },
+        {
+          "label": "ESP32-SBus-Switch V0.71",
+          "manifest": "webflash/ESP32-SBus-Switch/ESP32-SBus-Switch_V0_71/manifest.json"
+        }
+      ]
+    },
+    {
+      "name": "ESP32-RC-Sound",
+      "items": [
+        {
+          "label": "ESP32-RC-Sound V0.42",
+          "manifest": "webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_42/manifest.json"
+        },
+        {
+          "label": "ESP32-RC-Sound V0.41",
+          "manifest": "webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_41/manifest.json"
+        },
+        {
+          "label": "ESP32-RC-Sound V0.40",
+          "manifest": "webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_40/manifest.json"
+        }
+      ]
+    }
+  ]
 }

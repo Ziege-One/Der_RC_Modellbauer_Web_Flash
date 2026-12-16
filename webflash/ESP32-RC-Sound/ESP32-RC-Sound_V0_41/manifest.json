@@ -1,0 +1,24 @@
+{
+  "name": "ESP32-RC-Sound V0.41",
+  "version": "0.41",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware.bin",
+          "offset": 65536
+        },
+        {
+          "path": "bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768
+        }
+      ]
+    }
+  ]
+}
