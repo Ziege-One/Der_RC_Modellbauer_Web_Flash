@@ -24,6 +24,12 @@
       "repo": "Ziege-One/CRSF_Multiswitch_PWM",
       "folder": "CRSF_Multiswitch_PWM",
       "chip": "ESP32-C3"
+    },
+	{
+      "label": "Servotester Deluxe",
+      "repo": "Ziege-One/Servotester_Deluxe_PlatformIO",
+      "folder": "Servotester_Deluxe",
+      "chip": "ESP32"
     }
   ]
 }
