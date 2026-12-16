@@ -136,59 +136,15 @@
 <div class="container inst-button">
   <esp-web-install-button
     id="inst"
-    manifest="webflash/Servotester_Deluxe/RCM_V0_6/manifest.json"
   >
     <button class="btn" slot="activate">Installieren</button>
   </esp-web-install-button><br>
   
   <h3>Hier die Software auswählen!</h3>  
 
-  <!-- Hier die auszuwählenden Builds -->
+  <!-- Die Liste wird automatisch aus firmware.json gebaut (GitHub Action) -->
   <select id="ver" class="btn" onchange="setManifest()">
-    <optgroup label="Servotester Deluxe">
-      <option data-manifest="webflash/Servotester_Deluxe/RCM_V0_6_1106/manifest.json"
-        >Servotester Deluxe RCM V0.6 1106</option>
-	  <option data-manifest="webflash/Servotester_Deluxe/RCM_V0_7_1106/manifest.json"
-        >Servotester Deluxe RCM V0.7 1106</option>
-	  <option data-manifest="webflash/Servotester_Deluxe/RCM_V0_72_1106/manifest.json"
-        >Servotester Deluxe RCM V0.72 1106</option>		
-      <option data-manifest="webflash/Servotester_Deluxe/RCM_V0_6_1306/manifest.json"
-        >Servotester Deluxe RCM V0.6 1306</option>		
-      <option data-manifest="webflash/Servotester_Deluxe/TDY999_V0_15_0_1106/manifest.json"
-        >Servotester Deluxe TheDIYGuy999 V0.15.0 1106</option>  
-      <option data-manifest="webflash/Servotester_Deluxe\TDY999_V0_15_0_1306/manifest.json"
-        >Servotester Deluxe TheDIYGuy999 V0.15.0 1306</option> 	
-    </optgroup>
-    <optgroup label="ESP32-SBus-Switch">
-      <option data-manifest="webflash/ESP32-SBus-Switch/ESP32-SBus-Switch_V0_71/manifest.json"
-        >ESP32-SBus-Switch V0.71</option>
-      <option data-manifest="webflash/ESP32-SBus-Switch/ESP32-SBus-Switch_V0_81/manifest.json"
-        >ESP32-SBus-Switch V0.81</option>		
-    </optgroup>
-	<optgroup label="ESP32-RC-Sound">
-      <option data-manifest="webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_39/manifest.json"
-        >ESP32-RC-Sound V0.39</option>		
-      <option data-manifest="webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_41/manifest.json"
-        >ESP32-RC-Sound V0.41</option>	
-      <option data-manifest="webflash/ESP32-RC-Sound/ESP32-RC-Sound_V0_42/manifest.json"
-        >ESP32-RC-Sound V0.42</option>	
-    </optgroup>
-	<optgroup label="ESP32c3-RC-Sound">
-      <option data-manifest="webflash/ESP32c3-RC-Sound/ESP32c3-RC-Sound_V0_21/manifest.json"
-        >ESP32c3-RC-Sound V0.21</option>					
-    </optgroup>	
-	<optgroup label="CRSF Multiswitch PWM">
-      <option data-manifest="webflash/CRSF_Multiswitch_PWM/manifest002.json"
-        >CRSF Multiswitch PWM V0.02</option>	
-      <option data-manifest="webflash/CRSF_Multiswitch_PWM/manifest003.json"
-        >CRSF Multiswitch PWM V0.03</option>			
-    </optgroup>
-<!--
-    <optgroup label="ESP32-RC-Sound">
-      <option data-manifest="webflash/sr_0_13_3/manifest.json"
-        >V0.1</option>
-    </optgroup>
--->    
+    <option>Lade Firmware-Liste …</option>
   </select><br>
 
 </div>
@@ -196,17 +152,52 @@
 
 
 <script>  
+  // Firmware-Liste laden. Optional per Link vorauswählen:
+  // flash.html?p=ESP32-SBus-Switch  (neueste Version des Projekts)
+  async function loadFirmware() {
+    var sel = document.getElementById('ver');
+    try {
+      var r = await fetch('firmware.json', { cache: 'no-store' });
+      var data = await r.json();
+      sel.innerHTML = '';
+      data.groups.forEach(function (g) {
+        var og = document.createElement('optgroup');
+        og.label = g.name;
+        g.items.forEach(function (it) {
+          var o = document.createElement('option');
+          o.textContent = it.label;
+          o.dataset.manifest = it.manifest;
+          o.dataset.group = g.name;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+      if (!sel.options.length) {
+        sel.innerHTML = '<option>Noch keine Firmware vorhanden</option>';
+      }
+      var want = new URLSearchParams(location.search).get('p');
+      if (want) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if ((sel.options[i].dataset.group || '').toLowerCase() === want.toLowerCase()) { sel.selectedIndex = i; break; }
+        }
+      }
+    } catch (e) {
+      sel.innerHTML = '<option>Firmware-Liste konnte nicht geladen werden</option>';
+    }
+    setManifest();
+  }
+
   function setManifest() {
     var sel = document.getElementById('ver');
     var opt = sel.options[sel.selectedIndex];
-    var m = opt.dataset.manifest;
-    var me = opt.dataset.ethernet;
-    document.getElementById('inst').setAttribute('manifest',m);
+    if (opt && opt.dataset.manifest) {
+      document.getElementById('inst').setAttribute('manifest', opt.dataset.manifest);
+    }
   }
   
   function checkSupported() {
     if (document.getElementById('inst').hasAttribute('install-unsupported')) unsupported();
-    else setManifest();
+    else loadFirmware();
   }
   
   function unsupported() {

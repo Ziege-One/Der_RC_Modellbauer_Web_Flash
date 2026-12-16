@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Jedes Projekt wird automatisch aus seinen GitHub-Releases geholt. Im Release muessen firmware.bin, bootloader.bin und partitions.bin haengen.",
+  "projects": [
+    {
+      "label": "ESP32-SBus-Switch",
+      "repo": "Ziege-One/ESP32-SBus-Switch",
+      "folder": "ESP32-SBus-Switch",
+      "chip": "ESP32"
+    },
+    {
+      "label": "ESP32-RC-Sound",
+      "repo": "Ziege-One/ESP32-RC-Sound",
+      "folder": "ESP32-RC-Sound",
+      "chip": "ESP32"
+    },
+    {
+      "label": "ESP32c3-RC-Sound",
+      "repo": "Ziege-One/ESP32c3-RC-Sound",
+      "folder": "ESP32c3-RC-Sound",
+      "chip": "ESP32-C3"
+    },
+    {
+      "label": "CRSF Multiswitch PWM",
+      "repo": "Ziege-One/CRSF_Multiswitch_PWM",
+      "folder": "CRSF_Multiswitch_PWM",
+      "chip": "ESP32-C3"
+    }
+  ]
+}
