@@ -56,6 +56,10 @@
       "name": "Servotester Deluxe",
       "items": [
         {
+          "label": "Servotester Deluxe V0.81",
+          "manifest": "webflash/Servotester_Deluxe/Servotester_Deluxe_V0_81/manifest.json"
+        },
+        {
           "label": "Servotester Deluxe V0.72",
           "manifest": "webflash/Servotester_Deluxe/Servotester_Deluxe_V0_72/manifest.json"
         }
